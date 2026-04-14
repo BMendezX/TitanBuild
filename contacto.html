@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TitanBuild | Contacto</title>
+  <link rel="icon" type="image/png" href="Imgs/LogoTB.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-bg"></div>
+  <main class="page-shell">
+    <header class="topbar reveal">
+      <a class="brand" href="index.html"><span class="brand-mark"></span><span>TitanBuild</span></a>
+      <button id="menuBtn" class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button id="themeBtn" class="theme-btn" type="button" aria-label="Activar modo oscuro" aria-pressed="false">🌙</button>
+      <nav id="mainNav" class="main-nav" aria-label="Navegacion principal">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Proyectos</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="top-actions"><a class="btn btn-gold" href="contacto.html">Solicitar cotización</a></div>
+    </header>
+
+    <section class="page-hero contact-hero reveal">
+      <p class="hero-kicker">Contacto</p>
+      <h1>Hablemos de tu proyecto</h1>
+      <p>Elige el canal que prefieras. Si nos dejas tu solicitud, te respondemos con una orientación clara y los siguientes pasos.</p>
+      <div class="contact-quick-actions">
+        <a href="tel:+573238654454"><strong>Llamar ahora</strong><span>+57 323 865 4454</span></a>
+        <a href="mailto:contacto@titanbuild.com"><strong>Escribir correo</strong><span>contacto@titanbuild.com</span></a>
+        <a href="https://wa.me/573238654454" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong><span>Respuesta rápida</span></a>
+      </div>
+    </section>
+
+    <section class="contact-wrap reveal">
+      <form id="contactForm" class="form-panel" novalidate>
+        <h2 class="section-title">Envíanos tu solicitud</h2>
+
+        <div class="field">
+          <label for="nombre">Nombre Completo</label>
+          <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+        </div>
+
+        <div class="field">
+          <label for="correo">Tu Correo</label>
+          <input id="correo" name="correo" type="email" placeholder="tu@email.com" required>
+        </div>
+
+        <div class="field">
+          <label for="tipo">Tipo de Proyecto</label>
+          <select id="tipo" name="tipo" required>
+            <option value="">-- Selecciona una opción --</option>
+            <option>Construcción residencial</option>
+            <option>Construcción comercial</option>
+            <option>Renovación / Remodelación</option>
+            <option>Dirección de obra</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mensaje">Tu Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos los detalles de tu proyecto..." required></textarea>
+        </div>
+
+        <button class="btn btn-send" type="submit">Enviar por WhatsApp</button>
+        <button class="btn btn-soft btn-download-proposal" type="button" data-download-proposal>Descargar propuesta en PDF</button>
+        <p id="formStatus" class="form-status" aria-live="polite"></p>
+      </form>
+
+      <aside class="panel contact-panel-plus">
+        <h2>Canales de atención</h2>
+        <ul class="contact-list">
+          <li><strong>Teléfono</strong><span>+57 323 865 4454</span></li>
+          <li><strong>Correo</strong><span>contacto@titanbuild.com</span></li>
+          <li><strong>Dirección</strong><span>Cra. 7 #45-120, Bogotá D.C., Colombia</span></li>
+          <li><strong>Horario</strong><span>Lunes a viernes · 8:00 a.m. - 6:00 p.m.</span></li>
+          <li><strong>Tiempo de respuesta</strong><span>Entre 1 y 24 horas hábiles</span></li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/573238654454" target="_blank" rel="noopener noreferrer">Chat por WhatsApp</a>
+        <p class="contact-support-note">Si ya tienes planos, medidas o imágenes de referencia, inclúyelos en tu mensaje para darte una orientación más precisa.</p>
+      </aside>
+    </section>
+
+    <section class="contact-faq reveal">
+      <h2 class="section-title">Antes de enviarnos tu solicitud</h2>
+      <div class="faq-grid">
+        <article><strong>¿Qué información ayuda más?</strong><p>Tipo de obra, tamaño aproximado, ubicación y plazo esperado.</p></article>
+        <article><strong>¿Pueden orientarme sin planos?</strong><p>Sí. Con una descripción inicial te damos una ruta recomendada.</p></article>
+        <article><strong>¿Trabajan residencial y comercial?</strong><p>Sí. Atendemos ambos tipos y ajustamos el alcance según necesidad.</p></article>
+      </div>
+    </section>
+
+    <section class="prequal-section reveal">
+      <div class="prequal-panel">
+        <div class="prequal-head">
+          <h2>Mini diagnóstico de proyecto</h2>
+          <p>Responde 4 preguntas rápidas y te sugerimos el plan recomendado para iniciar tu obra.</p>
+        </div>
+        <div id="prequalChat" class="prequal-chat" aria-live="polite">
+          <p class="prequal-message prequal-message--bot">Hola, soy TitanBot. Empecemos con tu diagnóstico.</p>
+        </div>
+        <div id="prequalChoices" class="prequal-choices"></div>
+        <button id="prequalReset" class="btn btn-ghost" type="button">Reiniciar diagnóstico</button>
+      </div>
+    </section>
+
+    <footer class="footer footer-extended reveal">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="index.html"><span class="brand-mark"></span><span>TitanBuild</span></a>
+        <p>Diseñamos y construimos espacios residenciales y comerciales con enfoque en calidad, seguridad y cumplimiento.</p>
+        <small>© 2026 TitanBuild. Todos los derechos reservados.</small>
+      </div>
+      <div class="footer-links-col">
+        <h3>Navegación</h3>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Proyectos</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="footer-links-col">
+        <h3>Contacto</h3>
+        <p>+57 323 865 4454</p>
+        <p>contacto@titanbuild.com</p>
+        <p>Calle Construcción #123, Ciudad, País</p>
+      </div>
+      <div class="footer-map">
+        <h3>Ubicación</h3>
+        <div class="map-card" aria-label="Ubicación simulada de TitanBuild">
+          <span class="map-road map-road-h"></span>
+          <span class="map-road map-road-v"></span>
+          <span class="map-road map-road-diag"></span>
+          <span class="map-pin"></span>
+          <span class="map-pin-label">TitanBuild</span>
+        </div>
+        <div class="social-row footer-social">
+          <a class="social-link" href="#">f</a>
+          <a class="social-link" href="#">t</a>
+          <a class="social-link" href="#">ig</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <img id="pdfLogoSource" src="Imgs/LogoTB.png" alt="" hidden>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

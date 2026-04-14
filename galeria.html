@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TitanBuild | Proyectos</title>
+  <link rel="icon" type="image/png" href="Imgs/LogoTB.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-bg"></div>
+  <main class="page-shell">
+    <header class="topbar reveal">
+      <a class="brand" href="index.html"><span class="brand-mark"></span><span>TitanBuild</span></a>
+      <button id="menuBtn" class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button id="themeBtn" class="theme-btn" type="button" aria-label="Activar modo oscuro" aria-pressed="false">🌙</button>
+      <nav id="mainNav" class="main-nav" aria-label="Navegacion principal">
+        <a href="index.html">Inicio</a>
+        <a href="galeria.html">Proyectos</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="nosotros.html">Nosotros</a>
+      </nav>
+      <div class="top-actions"><a class="btn btn-gold" href="contacto.html">Solicitar cotización</a></div>
+    </header>
+
+    <section class="projects-section reveal">
+      <div class="section-head">
+        <h2>Proyectos Realizados</h2>
+        <div class="project-filters">
+          <button class="filter-chip is-active" type="button" data-filter="all">Todo</button>
+          <button class="filter-chip" type="button" data-filter="residencial">Residencial</button>
+          <button class="filter-chip" type="button" data-filter="comercial">Comercial</button>
+        </div>
+      </div>
+      <div class="project-filter-advanced">
+        <div class="project-filter-grid">
+          <div class="field project-field">
+            <label for="budgetFilter">Presupuesto</label>
+            <select id="budgetFilter" data-advanced-filter="budget">
+              <option value="all">Cualquier presupuesto</option>
+              <option value="bajo">Hasta $120M</option>
+              <option value="medio">$120M - $300M</option>
+              <option value="alto">Más de $300M</option>
+            </select>
+          </div>
+          <div class="field project-field">
+            <label for="timeFilter">Tiempo</label>
+            <select id="timeFilter" data-advanced-filter="time">
+              <option value="all">Cualquier duración</option>
+              <option value="rapido">1 a 3 meses</option>
+              <option value="medio">4 a 6 meses</option>
+              <option value="largo">7 meses o más</option>
+            </select>
+          </div>
+          <div class="field project-field">
+            <label for="cityFilter">Ciudad</label>
+            <select id="cityFilter" data-advanced-filter="city">
+              <option value="all">Todas</option>
+              <option value="bogota">Bogotá</option>
+              <option value="medellin">Medellín</option>
+              <option value="cali">Cali</option>
+            </select>
+          </div>
+          <div class="field project-field">
+            <label for="projectSearch">Buscar proyecto</label>
+            <input id="projectSearch" data-advanced-filter="search" type="text" placeholder="Ej: fachada, oficina, casa...">
+          </div>
+        </div>
+        <div class="project-filter-actions">
+          <button id="clearProjectFilters" class="btn btn-soft" type="button">Limpiar filtros</button>
+          <p id="projectResults" class="project-results" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="project-grid">
+        <article class="project-card lazy-bg" data-cat="residencial" data-budget="medio" data-time="medio" data-city="bogota" data-search="casa moderna familiar bogota fachada blanca" data-bg="Imgs/Residencial1.png"><span class="project-tag">Residencial</span><span class="project-meta">Bogotá · 5 meses · $220M</span><span class="project-link">Ver Detalles ›</span></article>
+        <article class="project-card lazy-bg" data-cat="comercial" data-budget="alto" data-time="largo" data-city="medellin" data-search="torre corporativa oficinas medellin" data-bg="Imgs/Comercial1.png"><span class="project-tag">Comercial</span><span class="project-meta">Medellín · 8 meses · $410M</span><span class="project-link">Ver Detalles ›</span></article>
+        <article class="project-card lazy-bg" data-cat="residencial" data-budget="bajo" data-time="rapido" data-city="cali" data-search="remodelacion apartamento cali cocina abierta" data-bg="Imgs/Residencial2.png"><span class="project-tag">Residencial</span><span class="project-meta">Cali · 3 meses · $95M</span><span class="project-link">Ver Detalles ›</span></article>
+        <article class="project-card lazy-bg" data-cat="comercial" data-budget="medio" data-time="medio" data-city="bogota" data-search="local comercial bogota vitrina remodelacion" data-bg="Imgs/Comercial2.png"><span class="project-tag">Comercial</span><span class="project-meta">Bogotá · 4 meses · $180M</span><span class="project-link">Ver Detalles ›</span></article>
+        <article class="project-card lazy-bg" data-cat="residencial" data-budget="alto" data-time="largo" data-city="medellin" data-search="casa campestre premium medellin lujo" data-bg="Imgs/Residencial3.png"><span class="project-tag">Residencial</span><span class="project-meta">Medellín · 9 meses · $530M</span><span class="project-link">Ver Detalles ›</span></article>
+        <article class="project-card lazy-bg" data-cat="comercial" data-budget="bajo" data-time="rapido" data-city="cali" data-search="oficina coworking cali adecuacion" data-bg="Imgs/Comercial3.webp"><span class="project-tag">Comercial</span><span class="project-meta">Cali · 2 meses · $78M</span><span class="project-link">Ver Detalles ›</span></article>
+        <article class="project-card lazy-bg" data-cat="residencial" data-budget="medio" data-time="medio" data-city="bogota" data-search="edificio residencial bogota acabados" data-bg="Imgs/Residencial4.png"><span class="project-tag">Residencial</span><span class="project-meta">Bogotá · 6 meses · $260M</span><span class="project-link">Ver Detalles ›</span></article>
+        <article class="project-card lazy-bg" data-cat="comercial" data-budget="alto" data-time="largo" data-city="medellin" data-search="centro comercial medellin ampliacion" data-bg="Imgs/Comercial4.png"><span class="project-tag">Comercial</span><span class="project-meta">Medellín · 10 meses · $680M</span><span class="project-link">Ver Detalles ›</span></article>
+      </div>
+    </section>
+
+    <div class="social-row reveal">
+      <a class="social-link" href="#">F</a>
+      <a class="social-link" href="#">T</a>
+      <a class="social-link" href="#">IG</a>
+    </div>
+
+    <footer class="footer footer-extended reveal">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="index.html"><span class="brand-mark"></span><span>TitanBuild</span></a>
+        <p>Diseñamos y construimos espacios residenciales y comerciales con enfoque en calidad, seguridad y cumplimiento.</p>
+        <small>© 2026 TitanBuild. Todos los derechos reservados.</small>
+      </div>
+      <div class="footer-links-col">
+        <h3>Navegación</h3>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Proyectos</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="footer-links-col">
+        <h3>Contacto</h3>
+        <p>+52 55 1234 5678</p>
+        <p>contacto@titanbuild.com</p>
+        <p>Calle Construcción #123, Ciudad, País</p>
+      </div>
+      <div class="footer-map">
+        <h3>Ubicación</h3>
+        <div class="map-card" aria-label="Ubicación simulada de TitanBuild">
+          <span class="map-road map-road-h"></span>
+          <span class="map-road map-road-v"></span>
+          <span class="map-road map-road-diag"></span>
+          <span class="map-pin"></span>
+          <span class="map-pin-label">TitanBuild</span>
+        </div>
+        <div class="social-row footer-social">
+          <a class="social-link" href="#">f</a>
+          <a class="social-link" href="#">t</a>
+          <a class="social-link" href="#">ig</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

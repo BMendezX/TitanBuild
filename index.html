@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TitanBuild | Inicio</title>
+  <link rel="icon" type="image/png" href="Imgs/LogoTB.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-bg"></div>
+
+  <main class="page-shell">
+    <header class="topbar reveal">
+      <a class="brand" href="index.html"><span class="brand-mark"></span><span>TitanBuild</span></a>
+      <button id="menuBtn" class="menu-btn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <button id="themeBtn" class="theme-btn" type="button" aria-label="Activar modo oscuro" aria-pressed="false">🌙</button>
+      <nav id="mainNav" class="main-nav" aria-label="Navegacion principal">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Proyectos</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <div class="top-actions">
+        <a class="btn btn-gold" href="contacto.html">Solicitar cotización</a>
+      </div>
+    </header>
+
+    <section class="hero reveal">
+      <div class="hero-copy">
+        <h1>Construimos tu futuro</h1>
+        <p class="hero-text">TitanBuild lleva más de una década transformando visiones en proyectos residenciales y comerciales de excelencia. Somos arquitectos del cambio, especialistas en calidad y compromiso.</p>
+        <div class="hero-cta">
+          <a class="btn btn-blue" href="servicios.html">Descubre nuestros servicios</a>
+          <a class="btn btn-ghost" href="contacto.html">Solicita una cotización</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"></div>
+    </section>
+
+    <section class="feature-grid reveal">
+      <a class="feature-card" href="servicios.html">
+        <div class="feature-icon">🏠</div>
+        <h2>Construcción Residencial</h2>
+        <p>Viviendas de clase mundial diseñadas para tu comodidad y seguridad familiar</p>
+        <span class="feature-arrow">›</span>
+      </a>
+      <a class="feature-card" href="servicios.html">
+        <div class="feature-icon">🏢</div>
+        <h2>Construcción Comercial</h2>
+        <p>Espacios empresariales y comerciales que impulsan tu negocio al éxito</p>
+        <span class="feature-arrow">›</span>
+      </a>
+      <a class="feature-card" href="servicios.html">
+        <div class="feature-icon">🛠</div>
+        <h2>Renovación y Remodelación</h2>
+        <p>Revitaliza tus espacios existentes con soluciones innovadoras y sostenibles</p>
+        <span class="feature-arrow">›</span>
+      </a>
+      <a class="feature-card" href="servicios.html">
+        <div class="feature-icon">⚙</div>
+        <h2>Dirección Técnica</h2>
+        <p>Supervisión experta de todas las fases de tu proyecto constructivo</p>
+        <span class="feature-arrow">›</span>
+      </a>
+    </section>
+
+    <section class="projects-teaser reveal">
+      <div class="projects-teaser-copy">
+        <p class="teaser-kicker">Portafolio TitanBuild</p>
+        <h2>¿Quieres ver nuestros proyectos realizados?</h2>
+        <p>Explora obras residenciales y comerciales con detalles visuales, filtros por categoría y resultados reales de nuestro equipo.</p>
+      </div>
+      <a class="projects-teaser-link" href="galeria.html" aria-label="Ir a la página de proyectos">
+        <span>Ver Proyectos</span>
+        <strong>Entrar ahora</strong>
+      </a>
+    </section>
+
+    <section class="budget-estimator reveal" id="budgetEstimator">
+      <div class="budget-copy">
+        <p class="teaser-kicker">Estimador TitanBuild</p>
+        <h2>Calcula un presupuesto rápido en 1 minuto</h2>
+        <p>Ingresa datos clave de tu proyecto y obtén un rango estimado para tener una referencia inmediata antes de tu asesoría técnica.</p>
+      </div>
+      <form id="budgetCalcForm" class="budget-form" novalidate>
+        <div class="field">
+          <label for="calcType">Tipo de proyecto</label>
+          <select id="calcType" required>
+            <option value="">Selecciona una opción</option>
+            <option value="residencial">Construcción residencial</option>
+            <option value="comercial">Construcción comercial</option>
+            <option value="remodelacion">Renovación / remodelación</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="calcArea">Área aproximada (m²)</label>
+          <input id="calcArea" type="number" min="20" max="5000" placeholder="Ej: 180" required>
+        </div>
+        <div class="field">
+          <label for="calcFinish">Nivel de acabados</label>
+          <select id="calcFinish" required>
+            <option value="estandar">Estándar</option>
+            <option value="economico">Económico</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="calcUrgency">Urgencia</label>
+          <select id="calcUrgency" required>
+            <option value="normal">Normal (sin prisa)</option>
+            <option value="prioritario">Prioritario (2-3 meses)</option>
+            <option value="urgente">Urgente (inmediato)</option>
+          </select>
+        </div>
+        <button class="btn btn-blue" type="submit">Calcular presupuesto</button>
+      </form>
+      <div class="budget-result" id="calcResult" aria-live="polite">
+        <p class="budget-label">Rango estimado</p>
+        <p class="budget-range" id="calcRange">Completa los datos para calcular.</p>
+        <p class="budget-note" id="calcAdvice">Este resultado es referencial y se ajusta con visita técnica.</p>
+        <a id="calcWhatsappLink" class="btn btn-send" href="https://wa.me/573238654454" target="_blank" rel="noopener noreferrer">Enviar resultado por WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="testimonials-section reveal">
+      <div class="section-head">
+        <h2>Clientes que ya construyeron con TitanBuild</h2>
+      </div>
+      <div class="testimonials-wrap" id="testimonialsWrap">
+        <button class="testimonial-nav" type="button" id="testPrev" aria-label="Testimonio anterior">‹</button>
+        <div class="testimonials-track-wrap">
+          <div class="testimonials-track" id="testTrack">
+            <article class="testimonial-card">
+              <p>“Nos guiaron desde planos hasta entrega. Cumplieron tiempos y el resultado fue mejor de lo esperado.”</p>
+              <strong>Laura M. · Bogotá</strong>
+              <span>Proyecto residencial · 220 m²</span>
+            </article>
+            <article class="testimonial-card">
+              <p>“El local se transformó por completo. Orden, comunicación y ejecución impecable.”</p>
+              <strong>Andrés C. · Medellín</strong>
+              <span>Remodelación comercial · 140 m²</span>
+            </article>
+            <article class="testimonial-card">
+              <p>“Lo que más valoro es la transparencia. Cada semana sabíamos cómo iba el avance real.”</p>
+              <strong>Familia Rojas · Cali</strong>
+              <span>Vivienda nueva · 180 m²</span>
+            </article>
+            <article class="testimonial-card">
+              <p>“Su acompañamiento técnico nos evitó sobrecostos. Muy recomendados para proyectos serios.”</p>
+              <strong>Grupo Nova · Bogotá</strong>
+              <span>Adecuación corporativa · 310 m²</span>
+            </article>
+            <article class="testimonial-card">
+              <p>“El diseño y los acabados premium quedaron espectaculares. Excelente coordinación de obra.”</p>
+              <strong>Mariana P. · Medellín</strong>
+              <span>Residencial premium · 260 m²</span>
+            </article>
+          </div>
+        </div>
+        <button class="testimonial-nav" type="button" id="testNext" aria-label="Siguiente testimonio">›</button>
+      </div>
+      <div class="testimonial-dots" id="testDots"></div>
+    </section>
+
+    <section class="excellence-section reveal">
+      <div class="excellence-copy">
+        <h2>Por qué elegirnos</h2>
+        <p class="excellence-lead">No solo construimos estructuras. Creamos espacios duraderos, funcionales y visualmente sólidos, con una experiencia de seguimiento clara desde la primera consulta hasta la entrega final.</p>
+        <div class="highlights-row">
+          <div class="highlight-chip">
+            <strong>+15 años</strong>
+            <span>de trayectoria</span>
+          </div>
+          <div class="highlight-chip">
+            <strong>100%</strong>
+            <span>acompañamiento técnico</span>
+          </div>
+          <div class="highlight-chip">
+            <strong>2 líneas</strong>
+            <span>residencial y comercial</span>
+          </div>
+        </div>
+        <article class="text-block">
+          <h3>Excelencia</h3>
+          <p>Cada obra refleja nuestro estándar de calidad: materiales confiables, ejecución precisa y un equipo técnico que cuida cada detalle.</p>
+        </article>
+        <article class="text-block">
+          <h3>Confiabilidad</h3>
+          <p>Convertimos plazos y presupuestos en resultados reales. Nuestro acompañamiento es claro, constante y orientado a que el proyecto avance sin sorpresas.</p>
+        </article>
+        <article class="text-block text-block--accent">
+          <h3>Transparencia total</h3>
+          <p>Te mostramos avances, prioridades y decisiones clave para que siempre sepas qué ocurre en cada fase de la obra.</p>
+        </article>
+      </div>
+      <div class="carousel-card" aria-label="Carrusel de imágenes de TitanBuild">
+        <div class="carousel-headline">Proyectos que hablan por nosotros</div>
+        <div class="carousel-track" id="heroCarousel" aria-live="polite">
+          <div class="carousel-slide is-active" style="background-image: url('Imgs/Imagencarrusel1.webp')">
+            <span>Proyecto residencial premium</span>
+          </div>
+          <div class="carousel-slide lazy-bg" data-bg="Imgs/Imagencarrusel2.jpg">
+            <span>Avance de obra comercial</span>
+          </div>
+          <div class="carousel-slide lazy-bg" data-bg="Imgs/Imagencarrusel3.jpg">
+            <span>Supervisión y detalle técnico</span>
+          </div>
+          <div class="carousel-slide lazy-bg" data-bg="Imgs/Imagencarrusel4.webp">
+            <span>Acabados y entrega final</span>
+          </div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" type="button" data-carousel-prev aria-label="Imagen anterior">‹</button>
+          <div class="carousel-dots" id="carouselDots"></div>
+          <button class="carousel-btn" type="button" data-carousel-next aria-label="Siguiente imagen">›</button>
+        </div>
+        <p class="carousel-caption">Cada imagen muestra una parte distinta del proceso: planeación, avance, supervisión y entrega.</p>
+      </div>
+    </section>
+
+    <section class="ai-quote-section reveal">
+      <div class="ai-quote-panel">
+        <div class="ai-quote-head">
+          <div>
+            <h2>Cotizadora IA TitanBuild</h2>
+            <p>Chatea con nuestro asistente y obtén una propuesta preliminar con alcance, tiempos aproximados y recomendaciones técnicas.</p>
+          </div>
+          <span class="ai-badge">IA activa</span>
+        </div>
+
+        <div class="ai-chat-intro" aria-hidden="true">
+          <span class="ai-avatar">🤖</span>
+          <p class="ai-bubble ai-bubble--bot">Hola, soy TitanBot. Cuéntame tu proyecto y te ayudo con una cotización inicial.</p>
+        </div>
+
+        <div class="ai-presets">
+          <button class="ai-chip" type="button" data-ai-preset="Necesito construir una casa de dos pisos con 3 habitaciones, cocina abierta, parqueadero y acabados modernos.">Casa 2 pisos</button>
+          <button class="ai-chip" type="button" data-ai-preset="Necesito remodelar un local comercial de 120 metros cuadrados con pintura, iluminación, piso y fachada nueva.">Local comercial</button>
+          <button class="ai-chip" type="button" data-ai-preset="Requiero cotizar la ampliación de una vivienda con un cuarto adicional, baño nuevo y terraza pequeña.">Ampliación</button>
+        </div>
+
+        <label class="ai-field" for="aiInput">Describe tu proyecto</label>
+        <textarea id="aiInput" class="ai-input" placeholder="Escribe aquí tipo de obra, tamaño, ubicación, acabados, tiempos y cualquier detalle importante."></textarea>
+
+        <div class="ai-actions">
+          <button id="aiGenerateBtn" class="btn btn-blue" type="button">Generar cotización</button>
+          <button id="aiCopyBtn" class="btn btn-ghost" type="button">Copiar texto</button>
+        </div>
+
+        <div id="aiStatus" class="form-status" aria-live="polite"></div>
+        <div class="ai-output-wrap" id="aiOutputWrap">
+          <div class="ai-message ai-message--bot">
+            <span class="ai-avatar">🤖</span>
+            <div class="ai-bubble ai-bubble--bot">
+              <pre id="aiOutput" class="ai-output">La cotización aparecerá aquí cuando la IA termine de responder.</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer footer-extended reveal">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="index.html"><span class="brand-mark"></span><span>TitanBuild</span></a>
+        <p>Diseñamos y construimos espacios residenciales y comerciales con enfoque en calidad, seguridad y cumplimiento.</p>
+        <small>© 2026 TitanBuild. Todos los derechos reservados.</small>
+      </div>
+      <div class="footer-links-col">
+        <h3>Navegación</h3>
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="galeria.html">Proyectos</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="footer-links-col">
+        <h3>Contacto</h3>
+        <p>+52 55 1234 5678</p>
+        <p>contacto@titanbuild.com</p>
+        <p>Calle Construcción #123, Ciudad, País</p>
+      </div>
+      <div class="footer-map">
+        <h3>Ubicación</h3>
+        <div class="map-card" aria-label="Ubicación simulada de TitanBuild">
+          <span class="map-road map-road-h"></span>
+          <span class="map-road map-road-v"></span>
+          <span class="map-road map-road-diag"></span>
+          <span class="map-pin"></span>
+          <span class="map-pin-label">TitanBuild</span>
+        </div>
+        <div class="social-row footer-social">
+          <a class="social-link" href="#">f</a>
+          <a class="social-link" href="#">t</a>
+          <a class="social-link" href="#">ig</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
